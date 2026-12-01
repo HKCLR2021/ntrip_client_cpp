@@ -78,7 +78,7 @@ Logger NTRIPRosBase::make_logger(const rclcpp::Logger& logger)
 
 CallbackReturn NTRIPRosBase::on_configure(const rclcpp_lifecycle::State&) 
 {
-  RCLCPP_INFO(get_logger(), "on_configure()");
+  RCLCPP_DEBUG(get_logger(), "on_configure()");
 
   if (!client_) 
   {
@@ -115,7 +115,7 @@ CallbackReturn NTRIPRosBase::on_configure(const rclcpp_lifecycle::State&)
 
 CallbackReturn NTRIPRosBase::on_activate(const rclcpp_lifecycle::State&) 
 {
-  RCLCPP_INFO(get_logger(), "on_activate()");
+  RCLCPP_DEBUG(get_logger(), "on_activate()");
 
   if (!client_) 
   {
@@ -138,7 +138,7 @@ CallbackReturn NTRIPRosBase::on_activate(const rclcpp_lifecycle::State&)
 
 CallbackReturn NTRIPRosBase::on_deactivate(const rclcpp_lifecycle::State&) 
 {
-  RCLCPP_INFO(get_logger(), "on_deactivate()");
+  RCLCPP_DEBUG(get_logger(), "on_deactivate()");
 
   if (rtcm_timer_) 
   {
@@ -158,7 +158,7 @@ CallbackReturn NTRIPRosBase::on_deactivate(const rclcpp_lifecycle::State&)
 
 CallbackReturn NTRIPRosBase::on_cleanup(const rclcpp_lifecycle::State&) 
 {
-  RCLCPP_INFO(get_logger(), "on_cleanup()");
+  RCLCPP_DEBUG(get_logger(), "on_cleanup()");
 
   if (rtcm_timer_) 
   {
@@ -175,7 +175,7 @@ CallbackReturn NTRIPRosBase::on_cleanup(const rclcpp_lifecycle::State&)
 
 CallbackReturn NTRIPRosBase::on_shutdown(const rclcpp_lifecycle::State& state) 
 {
-  RCLCPP_INFO(get_logger(), "on_shutdown() from %s", state.label().c_str());
+  RCLCPP_DEBUG(get_logger(), "on_shutdown() from %s", state.label().c_str());
   
   on_deactivate(state);
   on_cleanup(state);
